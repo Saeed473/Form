@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen hidden">
+        <div class="loading-card">
+            <div class="loader"></div>
+            <h2>Processing Payment</h2>
+            <p class="countdown" id="countdown">59s</p>
+            <p class="loading-text">Please wait while we process your request...</p>
+            <div class="warning-box">
+                <p>Do not close or refresh this page</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Verification Screen -->
+    <div id="otpScreen" class="otp-screen hidden">
+        <div class="otp-card">
+            <div class="otp-icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <h2>Verify Your Email</h2>
+            <p class="otp-email">We've sent a verification code to<br><strong id="otpEmail"></strong></p>
+            <div class="otp-inputs">
+                <input type="text" maxlength="1" class="otp-input" data-index="0">
+                <input type="text" maxlength="1" class="otp-input" data-index="1">
+                <input type="text" maxlength="1" class="otp-input" data-index="2">
+                <input type="text" maxlength="1" class="otp-input" data-index="3">
+                <input type="text" maxlength="1" class="otp-input" data-index="4">
+                <input type="text" maxlength="1" class="otp-input" data-index="5">
+            </div>
+            <button id="verifyOtpBtn" class="verify-btn">Verify Code</button>
+            <p class="resend-text">Didn't receive code? <span class="resend-link" id="resendOtp">Resend</span></p>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="successScreen" class="success-screen hidden">
+        <div class="success-card">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Payment Successful!</h2>
+            <p class="success-text">Your payment has been processed successfully.<br>A receipt has been sent to <strong id="successEmail"></strong></p>
+            <button id="newPaymentBtn" class="new-payment-btn">Make Another Payment</button>
+        </div>
+    </div>
+
+    <!-- Payment Form -->
+    <div id="paymentForm" class="container">
+        <h1>Submit Payment</h1>
+        
+        <div id="messageBox" class="message-box hidden"></div>
+        <div id="errorBox" class="error-box hidden"></div>
+
+        <div class="form-card">
+            <div class="form-grid">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>PAY WITH</label>
+                        <select id="paymentMethod" class="form-input">
+                            <option>Credit Card</option>
+                            <option>Debit Card</option>
+                            <option>Bank Transfer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>RECEIPT EMAIL *</label>
+                        <input type="email" id="receiptEmail" class="form-input" placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <h2>Payment information</h2>
+                        
+                        <div class="payment-info">
+                            <label>Please enter a credit or debit card *</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-credit-card input-icon"></i>
+                                <input type="text" id="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <input type="text" id="expiryDate" class="form-input" placeholder="MM / YY" maxlength="7">
+                            <input type="text" id="cvv" class="form-input" placeholder="123" maxlength="4">
+                        </div>
+
+                        <div class="card-logos">
+                            <div class="card-logo amex">AMEX</div>
+                            <div class="card-logo mastercard">
+                                <div class="circle-container">
+                                    <div class="circle red"></div>
+                                    <div class="circle orange"></div>
+                                </div>
+                            </div>
+                            <div class="card-logo visa">VISA</div>
+                            <div class="card-logo discover">
+                                <div class="circle-container">
+                                    <div class="circle red-dark"></div>
+                                    <div class="circle orange-light"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="section-label">Billing Address</label>
+                        
+                        <input type="text" id="companyName" class="form-input" placeholder="Company Name (Optional)">
+                        <input type="text" id="addressLine1" class="form-input" placeholder="Street Address">
+                        
+                        <div class="grid-2">
+                            <input type="text" id="city" class="form-input" placeholder="City">
+                            <input type="text" id="state" class="form-input" placeholder="State">
+                        </div>
+                        
+                        <div class="grid-2">
+                            <input type="text" id="zipCode" class="form-input" placeholder="Zip Code">
+                        </div>
+                    </div>
+
+                    <div class="fee-notice">
+                        <span class="bullet">•</span>
+                        <label>Processing Fee to Attach your bank account with FMCSA is $10.</label>
+                    </div>
+                </div>
+            </div>
+            
+              <button id="submitBtn" class="submit-btn">
+                        <span id="btnText">Pay</span>
+                    </button>
+        </div>
+
+        <div class="footer">
+            <p>
+                <span class="link">FAQ</span>
+                <span class="link">Need help? Contact us.</span>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

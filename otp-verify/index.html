@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="otp-card">
+            <h2>Verify OTP</h2>
+            <p class="email-text">
+                Please enter the 6-digit code sent to <strong id="userEmail"></strong>
+            </p>
+
+            <!-- Success Message -->
+            <div id="messageBox" class="message-box hidden"></div>
+
+            <!-- Error Message -->
+            <div id="errorBox" class="error-box hidden"></div>
+
+            <div class="otp-section">
+                <!-- OTP Input Fields -->
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-input" data-index="0" inputmode="numeric" pattern="[0-9]" autofocus>
+                    <input type="text" maxlength="1" class="otp-input" data-index="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="text" maxlength="1" class="otp-input" data-index="2" inputmode="numeric" pattern="[0-9]">
+                    <input type="text" maxlength="1" class="otp-input" data-index="3" inputmode="numeric" pattern="[0-9]">
+                    <input type="text" maxlength="1" class="otp-input" data-index="4" inputmode="numeric" pattern="[0-9]">
+                    <input type="text" maxlength="1" class="otp-input" data-index="5" inputmode="numeric" pattern="[0-9]">
+                </div>
+
+                <!-- Verify Button -->
+                <button id="verifyBtn" class="verify-btn" disabled>
+                    <span id="btnText">Verify OTP</span>
+                    <span id="btnLoader" class="loader hidden"></span>
+                </button>
+
+                <!-- Resend OTP Link -->
+                <div class="resend-section">
+                    <button id="resendBtn" class="resend-btn">
+                        Didn't receive code? Resend OTP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="otp-script.js"></script>
+</body>
+</html>

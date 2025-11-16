@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="success-card">
+            <!-- Success Icon -->
+            <div class="icon-wrapper">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="success-ring"></div>
+            </div>
+
+            <!-- Success Message -->
+            <h2 class="success-title">Payment Successful!</h2>
+            
+            <p class="success-description">
+                Your payment has been verified and processed successfully.
+            </p>
+
+            <!-- Email Confirmation -->
+            <p class="email-confirmation">
+                A confirmation email has been sent to<br>
+                <strong id="userEmail">your email</strong>
+            </p>
+
+            <!-- Action Button -->
+            <button id="newPaymentBtn" class="action-btn">
+                Make Another Payment
+            </button>
+
+            <!-- Additional Info -->
+            <div class="additional-info">
+                <p class="info-text">
+                    <i class="fas fa-info-circle"></i>
+                    Transaction completed on <span id="currentDate"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="success-script.js"></script>
+</body>
+</html>
