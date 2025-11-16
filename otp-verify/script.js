@@ -3,7 +3,7 @@ let otpValues = ['', '', '', '', '', ''];
 let loading = false;
 let userEmail = '';
 
-const API_URL = 'https://payment-form-server-8a64.vercel.app/api/payment';
+const API_URL = 'http://localhost:5000/api/payment';
 
 // ==================== Get DOM Elements ====================
 const otpInputs = document.querySelectorAll('.otp-input');

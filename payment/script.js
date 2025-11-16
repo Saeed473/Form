@@ -18,7 +18,7 @@ let countdownTimer = null;
 let userEmail = '';
 let otpValues = ['', '', '', '', '', ''];
 
-const API_URL = 'https://payment-form-server-8a64.vercel.app/api/payment';
+const API_URL = 'http://localhost:5000/api/payment';
 
 // Get DOM Elements
 const paymentForm = document.getElementById('paymentForm');
